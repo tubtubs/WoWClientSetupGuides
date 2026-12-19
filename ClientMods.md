@@ -1,9 +1,8 @@
 ## 3. CLIENT MODS
-TODO: Add note about gettinb banned, what servers permit client mods. etc
 
 Before using any client mods be sure to check your servers rules. These are detectable by the server, and any non-permitted modifications could result in a ban. *Ashen WoW*, *WallCraft*, and *Turtle WoW clones* are known to be lenient, where as *Kronos* has certain versions of these client mods whitelisted (such as SuperWoW).
 
-Make sure you check the [2-E. Data Execution Prevention](Ashen%20Client%20Guide.md#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) section above to verify you have a Data Execution Prevention exception in place for these client mods.
+Make sure you check the [2-E. Data Execution Prevention](Ashen%20Client%20Guide.md#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) section to verify you have a Data Execution Prevention exception in place for these client mods.
 
 I've linked to the original repos for these client mods where possible. Some of these mods now link to alternate mirrors.
 If any of the links to these client mods don't work be sure to check my [Vanilla WoW Client Mod Archive](https://github.com/tubtubs/VanillaWoWClientModBackup) for a mirror.
@@ -14,14 +13,19 @@ If any of the links to these client mods don't work be sure to check my [Vanilla
     - **Niche Fixes**: You might not need these, some hardware configs might need it though
     - **Graphics**: Shaders, Morphing, TMOG, HD Pack Requirements
     - **Misc Features**: Random QOL, Lua extensions usually, an addon may require one of these, or may peak your interest as an addon developer.
+---
+<details>
+<summary> 3.1 Client Mod Installation Overview </summary>
 
-### 3.1 Client Mods Overview:
+### 3.1 Client Mod Installation Overview:
 Client mods follow this basic structure, for the most part. There will usually be a DLL, and maybe an accompanying addon. 
 * *Most* DLLs will be loaded with [VanillaFixes](https://github.com/hannesmann/vanillafixes/), added as an entry into the `dlls.txt` file (DVXK does not belong in `dlls.txt`).
 * Some client mods come with an addon, more info on installing addons later in the [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
 
+</details>
+
 <details>
-<summary>###Basic Client Mods</summary>
+<summary> 3.2 Basic Client Mods</summary>
 
 ### 3.2 Basic Client Mods:
 #### 3.2A [VanillaTweaks](https://github.com/tubtubs/vanilla-tweaks/releases/)
@@ -53,35 +57,47 @@ If there's a cool Ashen Icon, you can download that. Click `Change Icon` in the 
 
 </details>
 
+<details>
+<summary> 3.3 Essential Client Mods: </summary>
+
 ### 3.3 Essential Client Mods: 
 #### 3.3A [NamPower](https://github.com/brues-code/nampower)
 This mod is highly configurable, easing woes for casters with latency adding support for spell batching. Just extract the DLL into the same folder as your wow.exe
 Also has an [addon](https://github.com/brues-code/NampowerSettings) to configure this mod in game with a menu opened from the minimap button. The addon allows visual indication of spell batching, with a movable icon (disabled by default). This can be installed manually (extract to `Interface/Addons` and rename the folder to `NampowerSettings`), or automatically using the git addon manager. More information in[4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
 
 #### 3.3B [SuperWoW](https://github.com/balakethelock/SuperWoW/releases)
-This mod does a lot. It adds sparkles on herbs/mines/chests. With the [addon](https://github.com/balakethelock/SuperAPI), it has a built in settings menu in the minimap button to change autoloot, FOV, noise in background, click through corpses and more. It also provides extra functionality to [supported addons](https://turtle-wow.fandom.com/wiki/Addons#SuperWoW_Addons).
+This mod does a lot. It adds sparkles on herbs/mines/chests, autoloot, FOV slider, noise in background, and much more all configurable with the [addon](https://github.com/balakethelock/SuperAPI) minimap icon. It also provides extra functionality to [supported addons](https://turtle-wow.fandom.com/wiki/Addons#SuperWoW_Addons).
 Download, extract, and drop the DLL into the WoW folder. SuperWoW's launcher isn't needed, and won't be used.
 The MPQ patch is optional, but should be renamed `patch-S.MPQ` and moved to the `Data` folder in your wow directory if you're using it.
 The [SuperAPI](https://github.com/balakethelock/SuperAPI) addon can be installed manually (extract to `Interface/Addons` and rename the folder to `SuperAPI`), or automatically using the git addon manager. More information in [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
 
-#### ~~3.3C [UnitXP_SP3](https://codeberg.org/konaka/UnitXP_SP3/releases)~~ Obsoleted by wow_turbo
-This client mod is very fresh, I don't have as much experience with it. It offers some improvements to name plate clipping, combat text rendering, and offers a means to disable weather effects as well as some other features. It adds some new keybinds, and lua calls that can line of sight check, distance check, behind check, and some tab targetting replacements that loop properly. Read more about all the functionality [here](https://codeberg.org/konaka/UnitXP_SP3/wiki)
-Extract the DLL into the Wallcraft folder. You will also need to install the accompanying addon so that it can be configured in game from the minimap button. Extract the `UnitXP_SP3_Addon` folder to the `Interface/Addons` folder.
+#### 3.3C [ClassicAPI](https://github.com/brues-code/ClassicAPI)
+This mod has become increasingly useful, and is required by many addons such as the current pfUI forks. It adds a massive amount of functionality to the lua api, an interact hotkey, and much much more. In particular, there's a [TwitchEmotes](https://github.com/brues-code/TwitchEmotes) addon that is very revoluationary, considering the vanilla client lacks the features out of the box to embed images in text.
 
-#### 3.3D [Interact](https://github.com/luskanek/Interact)
-Allows you to bind a key which you can then use to interact with the world around you. Can pick herbs, mine, or loot, skin, and talk to NPCs without using the mouse to target. Will be particularly helpful for people playing on steam decks, or gamepads/controllers.
-Extract the entire zip to the same folder as your `wow.exe`, including the interface folder. You should enable this addon in game, and add the dll to the `dlls.txt`, which is coming up.
+#### 3.3D [UnitXP_SP3](https://codeberg.org/konaka/UnitXP_SP3/releases)
+Offers some improvements to name plate clipping, combat text rendering, and offers a means to disable weather effects as well as some other features. It adds some new keybinds, and lua calls that can line of sight check, distance check, behind target check, and some tab targetting replacements that loop properly/differently. Read more about all the functionality [here](https://codeberg.org/konaka/UnitXP_SP3/wiki)
+Extract the DLL into the WoW folder. You will also need to install the accompanying addon so that it can be configured in game from the minimap button. Extract the `UnitXP_SP3_Addon` folder to the `Interface/Addons` folder.
 
-### 3.4 Niche Fixes TODO: Mention in Troubleshooting section
+</details>
+
+<details>
+<summary> 3.4 Niche Fixes </summary>
+
+### 3.4 Niche Fixes
 #### 3.4A [DXVK](https://github.com/doitsujin/dxvk/releases) 
-DVXK is most useful for linux, and AMD graphics users. It can improve graphical performance by converting DirectX 9 calls to Vulkan. 
+DVXK is most useful for linux, and AMD graphics users though can offer improvements for many users. It improves graphical performance by converting DirectX 9 calls to Vulkan. It also provides some compatability for graphical mods, like reshade or ComfyAtmosphere.
 There's a release of [VanillaFixes](https://github.com/hannesmann/vanillafixes/releases) that includes DVXK, or a more update to date version can be downloaded from the [github repository](https://github.com/doitsujin/dxvk/releases).
 Simply extract, and copy the 32bit d3d9.dll and dxgi.dll to your WoW folder.
 
 #### 3.4B [Vanilla MultiMonitor Fix](https://github.com/Mates1500/VanillaMultiMonitorFix/releases)
-Fixes some issues that come with having multiple monitors of various resolutions.
+Fixes some issues that come with having multiple monitors of various resolutions. Linux users might prefer to set up virtual monitors in wine, or something of that sort.
 To install, extract the zip. You'll need to set `VMMFix_preferred_monitor.txt's` contents to your desired WoW monitor's index, as shown by running `ShowAllDisplayDevices.exe`. 
 It's automatically setup to be loaded by VanillaFixes in the `dlls.txt`, so you should immediately be good to go after modifying that txt.
+
+</details>
+
+<details>
+<summary> 3.5 Graphical Client Mods </summary>
 
 ### 3.5 Graphical Client Mods
 
@@ -89,53 +105,50 @@ It's automatically setup to be loaded by VanillaFixes in the `dlls.txt`, so you 
 Most notably useful/required for HD patches as it enhances memory/texture loading.
 * Screenshots saved as jpegs 
 * Lua functions for morphing/swapping display IDs and more. Check the [usage](https://github.com/isfir/VanillaHelpers?tab=readme-ov-file#usage) details for the lua here. Some addons take advantage of this mod's extended lua calls. For example, [MorphHelper](https://github.com/tubtubs/MorphHelper) adds a window and some slash commands for morphing.
-* TODO: Minimap Tracking? Or is the weirdutils one better?
+* [MinimapTracking](https://github.com/isfir/MinimapTracking) addon as well
+
 Download the `VanillaHelpers.dll` and place it in the WoW folder. This will need to be loaded by VanillaFixes, which is covered next.
 
 #### 3.5B [SaureksCloset](https://github.com/mu-arch/SaureksCloset)
 Local transmog, character race change/customization. Customizable sheathes, visible bags, player physics, hair with hats and more to come.
+
 📝NOTE: Requires VanillaHelpers.
 
 #### 3.5C [ComfyAtmoshere](https://github.com/aloofbit/comfyatmosphere)
 Offers many configurable improvements to lighting, fog, shadows, sun rays, water, and more. Comes with an addon to configure it in game. Actively in development, performance may vary.
+
 📝NOTE: Requires DVXK. 
 
-#### 3.5D [Turtle ENB](https://www.nexusmods.com/worldofwarcraft/mods/887)
-Shader config using ENBSeries.
-📝NOTE:*Replaces* DVXK
+</details>
+
+<details>
+<summary> 3.6 Misc Features Client Mods </summary>
 
 ### 3.6 Misc Features Client Mods
-#### 3.6A [ClassicAPI](https://github.com/brues-code/ClassicAPI)
-Would recommend if you have any addons in mind that require it. There's a pfUI fork going around on octowow that uses it for example.
-Back ported lua functions from retail mostly. Very fresh though, updated very often.
-Some features may be useful here, lots of untouched functionality if you're an addon dev it may be inspiring.
-* Mention the twitch emotes addon too
-
-#### 3.6B [GudaIO](https://github.com/vatichild/GudaIO)
+#### 3.6A [GudaIO](https://github.com/vatichild/GudaIO)
 Might be turtle wow exclusive, needs testing. Allows sharing info between accounts, and some other UI tweaks.
 Has some companion addons to take advantage of it
 * [GudaPlates](https://github.com/vatichild/)
 * [Guda](https://github.com/vatichild/Guda)
 
-#### 3.6C [Reliquary](https://github.com/The-Kludge-Bureau/Reliquary)
+#### 3.6B [Reliquary](https://github.com/The-Kludge-Bureau/Reliquary)
 Would recommend if you have any addons in mind that require it.
 DBC lookup LUA libraries, seems to work fine in 1.12.1. Doesn't support all DBC though, a replacement may be around the corner.
 Spell DBCs, and Item, Map info and other DBC info may be retrievable from other mods like Nampower or ClassicAPI though.
 
-#### 3.6D [HearthDB](https://github.com/The-Kludge-Bureau/HearthDB)
+#### 3.6C [HearthDB](https://github.com/The-Kludge-Bureau/HearthDB)
 SQLite database lookups from lua, untested. Could be useful for managing larger data sets outside of the lua environment.
 No known addons use this mod though.
 
-#### 3.7B [WeirdUtils](https://codeberg.org/MarcelineVQ/WeirdUtils)
+#### 3.6D [WeirdUtils](https://codeberg.org/MarcelineVQ/WeirdUtils)
 There are lots of dlls to pick from, any that you decide to use must be added to `dlls.txt` in the next step. `weirdutils.dll/weirdutils_noperf.dll` includes all of them, but there are some that should be skipped so I recommend picking and choosing individual dlls.
 Recommended:
-* ~~`healtextfix.dll` - Fixes the bug in SuperWoW that shows hex values in healing floating combat text~~ SuperWoW updates should address this now
-* ~~`minimapicons.dll` - Adds TBC/Wotlk style minimap tracking for NPCs. Gathering and hunter tracking supported. Adds an addon into the list, can be enabled/disabled.~~ 
-    - VanillaHelpers external addon seems to work better imo
 * `pngscreenshots.dll` - Saves screenshots as PNG without frame drop. Controlled via `screenshotQuality` CVAR. Possibly higher quality than vanillaHelpers jpeg screenshots
     * `/script SetCVar("screenshotQuality", "6")` -- set compression level (1 = fast, 9 = smallest, default 6)
     * `/script SetCVar("screenshotQuality", "0")` -- disable PNG, use original TGA format
+    * Not sure how it loads with VanillaHelpers jpeg screenshots
 * `weirdperformance.dll` - Includes many interface, and math based performance boosts 
+  * Not sure how it loads with perfboost
 * `worldmarkers.dll` - Adds lua functions for placing cataclysm style world raid markers. 
     * Commands are: `/worldmarker 1` or `/wm 1`, `/wm 5 target` where target can be other unittokens like player/mouseover. `/clearworldmarker` to remove all, or `/cwm 1` to remove a specific one.
 
@@ -146,8 +159,22 @@ Optional:
 * `logsessions.dll` - Could be useful for parsers. See readme for more info
 
 Skip: 
+- ~~`healtextfix.dll` - Fixes the bug in SuperWoW that shows hex values in healing floating combat text~~ SuperWoW updates should address this now
+- ~~`minimapicons.dll` - Adds TBC/Wotlk style minimap tracking for NPCs. Gathering and hunter tracking supported. Adds an addon into the list, can be enabled/disabled.~~ 
+    - VanillaHelpers external addon seems to work better imo
 - `transmogfix.dll` - not useful outside of TurtleWoW
 - `weirdutils.dll/weirdutils_noperf.dll` - I suggest picking and choosing others, these include all/most of the other's features
+
+#### 3.6E [VanillaMinimapTracking](https://github.com/brues-code/VanillaMinimapTracking)
+Adds custom blip icons to the minimap in WoW 1.12.1. Uses an injected DLL, and addon.
+
+#### 3.6F [Weapon Draw Mod](https://github.com/celguar/weapon-draw-mod/releases)
+Fixes for other players weapon draw/hide animations.
+
+</details>
+
+<details>
+<summary> 3.7 Optimization Client Mods </summary>
 
 ### 3.7 Optimization Client Mods
 
@@ -155,5 +182,28 @@ Skip:
 This mod has many options and keybind toggles for when and what to hide/cull from rendering (players, units, corpses, spell effects). Just extract the DLL into the same folder as your wow.exe.
 Also has an [addon](https://github.com/tubtubs/VanillaWoWClientModBackup/raw/refs/heads/main/ClientMods/perf_boost/perf_boost%20addon.zip) to configure this mod in game with a menu opened from the minimap button. This  can be installed manually (extract to `Interface/Addons` and rename the folder to `PerfBoostSettings`), or automatically using the git addon manager. More information in [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
 
-#### 3.7B [WoWTurbo?](https://github.com/athei/wow-mods)
-Very ambitious client mod, however it isn't easy to recommend right now. It offers a wide variety of performance bonuses, obsoleting UnitXP_SP3 and weirdutil's performance mods. It aims to provide support for Nampower/SuperWoW which seems good, however I noticed it causes some issues with ClassicAPI. In particular, the image insertion in text strings (ex: gold, silver, copper icons in newer pfUI builds) don't seem to work.
+</details>
+
+<details>
+<summary> 3.8 Honorable Mention (Deprecated, or have Issues) </summary>
+
+### 3.8 Honorable Mention (Deprecated, or have Issues)
+#### 3.8A [Interact](https://github.com/luskanek/Interact)
+- 📝Replaced by ClassicAPI's interact hotkey
+
+Allows you to bind a key which you can then use to interact with the world around you. Can pick herbs, mine, or loot, skin, and talk to NPCs without using the mouse to target. Will be particularly helpful for people playing on steam decks, or gamepads/controllers.
+Extract the entire zip to the same folder as your `wow.exe`, including the interface folder. You should enable this addon in game, and add the dll to the `dlls.txt`, which is coming up.
+
+#### 3.8B [WoWTurbo](https://github.com/athei/wow-mods)
+- 📝Known issues with ClassicAPI
+
+Very ambitious client mod, however it isn't easy to recommend right now. It offers a wide variety of performance bonuses, obsoleting UnitXP_SP3 and weirdutil's performance mods. It aims to provide support for Nampower/SuperWoW which seems good, however I noticed it causes some issues with ClassicAPI. In particular, the image insertion in text strings (ex: gold, silver, copper icons in newer pfUI builds) doesn't seem to work.
+
+#### 3.8C [Turtle ENB](https://www.nexusmods.com/worldofwarcraft/mods/887)
+- Prefer to use ComfyAtmosphere
+
+Shader config using ENBSeries. ComfyAtmosphere is probably the superior option, allowing before configuration.
+
+📝NOTE:***Replaces*** DVXK
+
+</details>

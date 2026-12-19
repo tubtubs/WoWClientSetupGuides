@@ -21,6 +21,7 @@ Client mods follow this basic structure, for the most part. There will usually b
 * Some client mods come with an addon, more info on installing addons later in the [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
 
 <details>
+<summary>###Basic Client Mods</summary>
 
 ### 3.2 Basic Client Mods:
 #### 3.2A [VanillaTweaks](https://github.com/tubtubs/vanilla-tweaks/releases/)

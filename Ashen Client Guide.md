@@ -41,8 +41,6 @@ If you have any questions, concerns, or other feedback please let me know.
 * Sound Patches
 ### 6. [FAQ](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#6-faq-1)
 
-<details>
-<summary> 1. Initial Setup </summary>
 ## 1. INITIAL SETUP
 
 ### 1-A. DOWNLOAD/EXTRACT CLIENT
@@ -58,17 +56,9 @@ In the root of the WoW folder, there's a file `realmlist.wtf`. Changes the conte
 Before playing on Ashen WoW the `WDB` folder found in the WoW folder should be deleted. Be sure to do this while there are no wow windows open, as the `WDB` folder is overwritten every time the game closes. The WDB folder contains cached information, and should be deleted regularly to allow updates to take full effect.
 To disable the cache, create a file called `wdb.txt`, then rename it to `wdb` removing the `.txt`. The downside is more downloading, and possibly longer loading times but on the other hand you'd never have to clear your cache.
 
-</details>
-
-<details>
-<summary> 2. FIRST WAVE TROUBLESHOOTING </summary>
-
 ## 2. FIRST WAVE TROUBLESHOOTING
 Perform a first run of wow.exe, login, check your settings and see if you're running into any issues. Even if you're not running into any issues, you will need to do the steps in  [2-E. Data Execution Prevention](#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) for client mods to work properly. Poor performance (lag, stuttering) maybe addressed by the client mods up next.
 If your issue isn't covered here, be sure to bring it up in #🤝-help-general. Someone else might have a solution.
-
-<details>
-<summary> 2-A. BLACK SCREEN BUG </summary>
 
 ### 2-A. BLACK SCREEN BUG
 > It launchs into a black screen, or the game's screen goes black when changing the video settings to Windowed/Fullscreen.
@@ -81,10 +71,6 @@ SET gxWindow "1"
 ```
 Or simply download and extract this [zip](https://www.mediafire.com/file/ai0x81igceo06co/Blackscreen_Fix.zip/file) to your wow directory, overwriting.
 
-</details>
-
-<details>
-<summary> 2-B. Settings not saving</summary>
 
 ### 2-B. Settings not saving
 > Settings for things like video, interface, or addons don't persist between relaunches/game sessions. 
@@ -92,22 +78,12 @@ Or simply download and extract this [zip](https://www.mediafire.com/file/ai0x81i
 Torrent clients tend to make folders read-only when seeding, so you may need to stop your torrent client or remove the torrent. Afterwards, right click on the WoW folder click on Properties and un-check the read only flag. Click Apply, and Okay.
 When changing settings in game, be sure to log out or properly `/exit` to make sure your settings are saved. If you alt-f4, disconnect, or crash your settings may not be saved.
 
-</details>
-
-<details>
-<summary> 2-C. Standard Vanilla Spells/Items Cached</summary>
-
 ### 2-C. Standard Vanilla Spells/Items Cached
 > You start up the game and see stats on items for a different patch 
 
 If this happens the `WDB` folder, in the WoW folder needs to be deleted.
 Be sure to do this while there are no wow windows open, as it is overwritten every time the client closes. This should be done again if you're running into any issues in the future. The WDB folder contains cached information, and should be deleted regularly or disabled to allow updates to take full effect.
 To disable the cache, create a file called `wdb.txt`, then rename it to `wdb` removing the `.txt`. The downside is more downloading, and possibly longer loading times but on the other hand you'd never have to clear your cache.
-
-</details>
-
-<details>
-<summary> 2-D. Reset Settings Popup/Doesn't Launch</summary>
 
 ### 2-D. Reset Settings Popup/Doesn't Launch
 > Hardware changed. Reload default settings? Popup
@@ -119,11 +95,6 @@ This popup is caused by launching a different expansion of wow (Wrath, cataclysm
 Sometimes you can get the popup to draw properly if you launch the game from the game folder (rather than a shortcut on desktop, or taskbar).
 If this doesn't work, you can safely [delete the registry keys](https://www.revouninstaller.com/blog/how-to-edit-delete-and-create-registry-keys/) stored at `HKCU\Software\Blizzard Entertainment\World of Warcraft\Client` and then launch without issue.
 
-</details>
-
-<details>
-<summary> 2-E. Reset Settings Popup/Doesn't Launch</summary>
-
 ### 2-E. Doesn't Launch/Quickly Flashes on Screen  - [Data Execution Prevention](https://github.com/balakethelock/SuperWoW?tab=readme-ov-file#troubleshooting)
 > quickly flashes on screen
 
@@ -134,11 +105,6 @@ The easiest way to access this setting is to search `Advanced System Settings` i
 [Screenshots](https://imgur.com/a/dep-data-execution-prevention-exception-L70Xeom)
 NOTE: The exception setting needs to be re-applied if you ever move your wow install to another directory.
 
-</details>
-
-<details>
-<summary> 2-F. Popup on Launch from VanillaFixes</summary>
-
 ### 2-F. Popup on Launch from VanillaFixes
 > DLL entry point returned an error (259) 
 
@@ -146,30 +112,14 @@ NOTE: The exception setting needs to be re-applied if you ever move your wow ins
 
 If it was working properly before it'll often work properly on 2nd try, or after a reboot. If the issue persists, check the antivirus to see if any of the client mod DLLs (nampower, vfpatcher, superwow, UnitXP_SP3) got flagged as malicious or quarantined.
 
-</details>
-
-<details>
-<summary> 2-G. Artifacts/Render Issues on custom races or back ported models</summary>
-
 ### 2-G. Artifacts/Render Issues on custom races or back ported models
 > Often impacts Custom Models, and HD patches
 
 You need to enable the Vertex Animation Shaders option in video options, the client must be restarted afterward to take effect. [Video](https://youtu.be/7_3kaPjQn-Y) [Screenshots](https://imgur.com/a/7zQRxNW)
 
-</details>
-
-<details>
-<summary>  2-H. Interface never reloads</summary>
-
 ### 2-H. Interface never reloads
 > /script ReloadUI() or /reload takes forever, or never completes
 Most often I found this issue is caused by taking up too much of the addon space's memory. Only known solution is to reduce how much memory addons are using, disabling addons or replacing addons with leaner alteratives. This issue comes up most often with pfQuest, as it *may* ship with full local support - which loads all locals in memory. Be sure to download pfQuest from a releases tab instead.
-
-</details>
-</details>
-
-<details>
-<summary> 3. CLIENT MODS </summary>
 
 ## 3. CLIENT MODS
 
@@ -186,19 +136,12 @@ If any of the links to these client mods don't work be sure to check my [Vanilla
     - **Niche Fixes**: You might not need these, some hardware configs might need it though
     - **Graphics**: Shaders, Morphing, TMOG, HD Pack Requirements
     - **Misc Features**: Random QOL, Lua extensions usually, an addon may require one of these, or may peak your interest as an addon developer.
----
-<details>
-<summary> 3.1 Client Mod Installation Overview </summary>
+--
 
 ### 3.1 Client Mod Installation Overview:
 Client mods follow this basic structure, for the most part. There will usually be a DLL, and maybe an accompanying addon. 
 * *Most* DLLs will be loaded with [VanillaFixes](https://github.com/hannesmann/vanillafixes/), added as an entry into the `dlls.txt` file (DVXK does not belong in `dlls.txt`).
 * Some client mods come with an addon, more info on installing addons later in the [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
-
-</details>
-
-<details>
-<summary> 3.2 Basic Client Mods</summary>
 
 ### 3.2 Basic Client Mods:
 #### 3.2A [VanillaTweaks](https://github.com/tubtubs/vanilla-tweaks/releases/)
@@ -228,11 +171,6 @@ Next, make a shortcut to VanillaFixes.exe.
 First, right click on VanillaFixes.exe and click `Create Shortcut`. Right click on the new shortcut, and click properties. Add `WoW_Tweaked.exe` after the quotes to the `Target` field. Click Apply, and Okay. Example: [(screenshot)](https://imgur.com/a/vanillafixes-shortcut-auWrnQq)
 If there's a cool Ashen Icon, you can download that. Click `Change Icon` in the properties window, then click browse  and navigate to the icon. Click Apply, then Okay. Feel free to click and drag the shortcut to your task bar, desktop, or whatever.
 
-</details>
-
-<details>
-<summary> 3.3 Essential Client Mods</summary>
-
 ### 3.3 Essential Client Mods
 #### 3.3A [NamPower](https://github.com/brues-code/nampower)
 This mod is highly configurable, easing woes for casters with latency adding support for spell batching. Just extract the DLL into the same folder as your wow.exe
@@ -251,11 +189,6 @@ This mod has become increasingly useful, and is required by many addons such as 
 Offers some improvements to name plate clipping, combat text rendering, and offers a means to disable weather effects as well as some other features. It adds some new keybinds, and lua calls that can line of sight check, distance check, behind target check, and some tab targetting replacements that loop properly/differently. Read more about all the functionality [here](https://codeberg.org/konaka/UnitXP_SP3/wiki)
 Extract the DLL into the WoW folder. You will also need to install the accompanying addon so that it can be configured in game from the minimap button. Extract the `UnitXP_SP3_Addon` folder to the `Interface/Addons` folder.
 
-</details>
-
-<details>
-<summary> 3.4 Niche Fixes </summary>
-
 ### 3.4 Niche Fixes
 #### 3.4A [DXVK](https://github.com/doitsujin/dxvk/releases) 
 DVXK is most useful for linux, and AMD graphics users though can offer improvements for many users. It improves graphical performance by converting DirectX 9 calls to Vulkan. It also provides some compatability for graphical mods, like reshade or ComfyAtmosphere.
@@ -266,11 +199,6 @@ Simply extract, and copy the 32bit d3d9.dll and dxgi.dll to your WoW folder.
 Fixes some issues that come with having multiple monitors of various resolutions. Linux users might prefer to set up virtual monitors in wine, or something of that sort.
 To install, extract the zip. You'll need to set `VMMFix_preferred_monitor.txt's` contents to your desired WoW monitor's index, as shown by running `ShowAllDisplayDevices.exe`. 
 It's automatically setup to be loaded by VanillaFixes in the `dlls.txt`, so you should immediately be good to go after modifying that txt.
-
-</details>
-
-<details>
-<summary> 3.5 Graphical Client Mods </summary>
 
 ### 3.5 Graphical Client Mods
 
@@ -291,11 +219,6 @@ Local transmog, character race change/customization. Customizable sheathes, visi
 Offers many configurable improvements to lighting, fog, shadows, sun rays, water, and more. Comes with an addon to configure it in game. Actively in development, performance may vary.
 
 📝NOTE: Requires DVXK. 
-
-</details>
-
-<details>
-<summary> 3.6 Misc Features Client Mods </summary>
 
 ### 3.6 Misc Features Client Mods
 #### 3.6A [GudaIO](https://github.com/vatichild/GudaIO)
@@ -344,21 +267,11 @@ Adds custom blip icons to the minimap in WoW 1.12.1. Uses an injected DLL, and a
 #### 3.6F [Weapon Draw Mod](https://github.com/celguar/weapon-draw-mod/releases)
 Fixes for other players weapon draw/hide animations.
 
-</details>
-
-<details>
-<summary> 3.7 Optimization Client Mods </summary>
-
 ### 3.7 Optimization Client Mods
 
 #### 3.7A [PerfBoost (Mirror)](https://github.com/tubtubs/VanillaWoWClientModBackup/tree/main/ClientMods/perf_boost) [Original Repo (dead)](https://gitea.com/avitasia/perf_boost)
 This mod has many options and keybind toggles for when and what to hide/cull from rendering (players, units, corpses, spell effects). Just extract the DLL into the same folder as your wow.exe.
 Also has an [addon](https://github.com/tubtubs/VanillaWoWClientModBackup/raw/refs/heads/main/ClientMods/perf_boost/perf_boost%20addon.zip) to configure this mod in game with a menu opened from the minimap button. This  can be installed manually (extract to `Interface/Addons` and rename the folder to `PerfBoostSettings`), or automatically using the git addon manager. More information in [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
-
-</details>
-
-<details>
-<summary> 3.8 Honorable Mention (Deprecated, or have Issues) </summary>
 
 ### 3.8 Honorable Mention (Deprecated, or have Issues)
 #### 3.8A [Interact](https://github.com/luskanek/Interact)
@@ -378,10 +291,6 @@ Very ambitious client mod, however it isn't easy to recommend right now. It offe
 Shader config using ENBSeries. ComfyAtmosphere is probably the superior option, allowing before configuration.
 
 📝NOTE:***Replaces*** DVXK
-
-</details>
-</details>
-
 
 ## 4. ADDONS
 ### 4-A. Manual Installation

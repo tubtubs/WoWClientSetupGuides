@@ -34,6 +34,12 @@ If you have any questions, concerns, or other feedback please let me know.
   * [SaureksCloset](#35b-saurekscloset)
   * [ComfyAtmoshere](#35c-comfyatmoshere)
 * [Misc Features Client Mods](#36-misc-features-client-mods)
+  * [Weapon Draw Mod](#36a-weapon-draw-mod)
+  * [WeirdUtils](#36b-weirdutils)
+  * [GudaIO](#36c-gudaio)
+  * [VanillaMinimapTracking](#36d-vanillaminimaptracking)
+  * [Reliquary](#36e-reliquary)
+  * [HearthDB](#36f-hearthdb)
 * [Optimization Client Mods](#37-optimization-client-mods)
   * [PerfBoost](#37a-perfboost-mirror-original-repo-dead)
 * [Honorable Mention (Deprecated, or have Issues)](#38-honorable-mention-deprecated-or-have-issues)
@@ -41,15 +47,14 @@ If you have any questions, concerns, or other feedback please let me know.
   * [WoWTurbo](#38b-wowturbo)
   * [Turtle ENB](#38c-turtle-enb)
 ### 4. [Addons](#4-addons-1)
-* Manual/Auto Installation
-* Recommended Addons, and Lists
+* [Manual Installation](#4-a-manual-installation)
+* [Auto Installation](#4-b-automated-installation---gitaddonsmanager)
+* [Setting up Addons in game](#4-b-automated-installation---gitaddonsmanager)
+* [Recommended Addons, and Lists](#4-d-recommended-addons)
 ### 5. [Bonus Patches](#5-bonus-patches-1)
-* TBC Retexture
-* Music Patch
-* Blood Patch
-* Water Patch
-* Darker Nights
-* Sound Patches
+* [Graphics]
+* [Sound/Music]
+* [Glues/Custom UI Patches]
 ### 6. [FAQ](#6-faq-1)
 
 </details>
@@ -213,6 +218,9 @@ Fixes some issues that come with having multiple monitors of various resolutions
 To install, extract the zip. You'll need to set `VMMFix_preferred_monitor.txt's` contents to your desired WoW monitor's index, as shown by running `ShowAllDisplayDevices.exe`. 
 It's automatically setup to be loaded by VanillaFixes in the `dlls.txt`, so you should immediately be good to go after modifying that txt.
 
+#### 3.4C [WoWSilicon](https://wowsilicon.github.io/)
+Offers improved performance and compatability for users on the newer archictecture macOS devices. Supports Vanilla, TBC, and WotLK
+
 ### 3.5 Graphical Client Mods
 
 #### 3.5A [VanillaHelpers](https://github.com/isfir/VanillaHelpers)
@@ -360,80 +368,96 @@ Patch-W.mpq - Intra's Water Patch
 Patch-Y.mpq - Pretty Night Sky
 Patch-Z.mpq - Dark Nights
 ```
-
-### [Project Reforged (HD Patch)](https://projectreforged.github.io/)
-I haven't tested this much personally. Check compatability before using any other patches with this one, it bundles many other patches. *Must* install VanillaHelpers for this patch to work properly.
-
-### [Paladin Mount Reskin](https://www.mediafire.com/file/7r6fy8bncmvv7e4/Red_and_White_Paladin_Mount_Barding.zip/file)
-* By Kazgrim
-Adds Red or White barding to the paladin mounts. [Screenshots](https://imgur.com/a/S4CeHn1)
-
-###  [TBC Texture Pack](https://mega.nz/file/4YtVlBZL#lwFFaaDEauWIZd0sW53gz8J0dyo_EhmnSsRvaclRwpA)
+### 5.1 Graphic Patches
+####  [TBC Texture Pack](https://mega.nz/file/4YtVlBZL#lwFFaaDEauWIZd0sW53gz8J0dyo_EhmnSsRvaclRwpA)
 * Credit: [Finsternis](https://web.archive.org/web/20210925024810/https://model-changing.net/forums/topic/1744-environment-and-city-textures-author-finsternis/?tab=comments#comment-8540)
+
 It replaces some vanilla textures mostly for buildings and ground with TBC textures.
 
-### [Old World Music Rescore](https://www.mediafire.com/file/m0m5xrg9qsqu4pp/Vanilla_OldWorld_Rescore.zip/file)
-* Credit: Ported by Tubs, originally for WOTLK by Leeviathan 
-This is a custom ported music pack from future expansions. Tuned for Vanilla.
+#### [Project Reforged (HD Patch)](https://projectreforged.github.io/vanilla/)
+I haven't tested this much personally. Check compatability before using any other patches with this one, it bundles many other patches. *Must* install VanillaHelpers for this patch to work properly.
+⚠️ *Known to cause crashes on Wallcraft* ⚠️
 
-### [Nercomancer Mod](https://github.com/IgnatiousTX/NecroModTurtleWoW/releases/tag/tag1)
-* Credit: Ignatious
-Replaces Imp, Voidwalker, Succubus and Felhunter models with Floating Skull, Skeletal Warrior, ghost, and Skeletam Mage including some voicelines.
-
-### [Blood Mod](https://drive.google.com/file/d/1dtNAsN4DbB05ZRO7jVWt6gfDe79pxeDW/view)
+#### [Blood Mod](https://drive.google.com/file/d/1dtNAsN4DbB05ZRO7jVWt6gfDe79pxeDW/view)
 * Credit: [Ported by Vidooo @ TurtleWoW](https://forum.turtlecraft.gg/viewtopic.php?t=10934), originally for [WOTLK](https://www.youtube.com/watch?v=RFXzQbEK2vc)
+
 Just download and extract to the `Data` folder in your Wallcraft folder. This is called `Patch-Y.mpq` which shouldn't conflict with any other patches. Note, it might cause poor performance during raids.
 
-### [Fog Pushback Patch](https://drive.google.com/file/d/14aHvyfr_ACL-UURbNa_fXRPcfQZoIw8n/)
+#### [Fog Pushback Patch](https://drive.google.com/file/d/14aHvyfr_ACL-UURbNa_fXRPcfQZoIw8n/)
 * Credit: [Vidooo @ TurtleWoW forums](https://forum.turtlecraft.gg/viewtopic.php?t=10982)
+
 Pushes back Vanilla's view distance fog, drastically increasing view distance. Use /console farclip at your own risk, vanilla does not render extremely high farclip distances with this mod too well. 
 eg: `/console farclip 1000`
 
-### [Pretty Night Sky](https://drive.google.com/file/d/1qu99ZS-SQFfTtYodBmZWYiHmxL8QtUY4/)
+#### [Pretty Night Sky](https://drive.google.com/file/d/1qu99ZS-SQFfTtYodBmZWYiHmxL8QtUY4/)
 * Credit: [Vidooo @ TurtleWoW forums](https://forum.turtlecraft.gg/viewtopic.php?p=70273)
+
 > The modded sky is only visible after 11:00pm server time when the unmodded stars regularly become available to see.
 
-### [Darker Nights](https://www.ownedcore.com/forums/world-of-warcraft/world-of-warcraft-model-editing/599581-dark-nights-mod-vanilla-1-12-1-a.html)
-* Credit: Brotalnia
+#### [Darker Nights]
+* Credit: Brotalnia (Vanilla), [Elrena(Wallcraft/Wotlk)](https://www.wowmodding.net/files/file/2-darker-nights-cata/)
+* [Vanilla](https://www.ownedcore.com/forums/world-of-warcraft/world-of-warcraft-model-editing/599581-dark-nights-mod-vanilla-1-12-1-a.html)
+* [Wallcraft](https://www.mediafire.com/file/enxkrjin7x4j9x8/Wotlk_Dark_Nights.zip)
+
 You just need to move this .mpq file to the `Data` folder.
 
-### [Intra's Water Patch](https://discord.com/channels/407664041016688662/1264693803395059742)
+#### [Intra's Water Patch](https://discord.com/channels/407664041016688662/1264693803395059742)
 Imo the lighting isnt as good and its very transparent, but the animation looks very pretty.
 Could look into modding lightingparams.dbc to make it less transparent.
 [Mirror Link](https://www.mediafire.com/file/nlq456dkmmmkcym/patch-W.mpq/file)
 
-### [WarlockMutedDemons](https://github.com/spzilyk/Warlock-Muted-Demons)
+#### [Paladin Mount Reskin](https://www.mediafire.com/file/7r6fy8bncmvv7e4/Red_and_White_Paladin_Mount_Barding.zip/file)
+* By Kazgrim
+
+Adds Red or White barding to paladin mounts. [Screenshots](https://imgur.com/a/S4CeHn1)
+
+#### [Nercomancer Mod](https://github.com/IgnatiousTX/NecroModTurtleWoW/releases/tag/tag1)
+* Credit: Ignatious
+
+Replaces Imp, Voidwalker, Succubus and Felhunter models with Floating Skull, Skeletal Warrior, ghost, and Skeletam Mage including some voicelines. Developed for TurtleWoW.
+
+### 5.2 Sound/Music Patches
+
+#### [Old World Music Rescore]
+* Credit: Ported by Tubs, originally for WOTLK by Leeviathan 
+* [Vanilla Version](https://www.mediafire.com/file/m0m5xrg9qsqu4pp/Vanilla_OldWorld_Rescore.zip/file)
+* [Wallcraft Version](https://www.mediafire.com/file/017h0k7sgdlwlg4/Wallcraft_OldWorld_Rescore.zip/file)
+
+This is a custom ported music pack from future expansions. Tuned for Vanilla/Wallcraft.
+
+#### [WarlockMutedDemons](https://github.com/spzilyk/Warlock-Muted-Demons)
 Replaces warlock minions voice lines with blank files. Just download and extract
 
-### [NoErrorSounds](https://github.com/Macumbafeh/NoErrorSounds/)
+#### [NoErrorSounds](https://github.com/Macumbafeh/NoErrorSounds/)
 Disables error sounds, in particular the spell fizzles when spamming.
 Download and extract to the `Sound` folder to the same folder as your wow.exe
 
-### [FishPing](https://github.com/notsureawake/FishPing)
+#### [FishPing](https://github.com/notsureawake/FishPing)
 Makes the sound when a fish is on the line a lot more noticable. Adapted from another expansion, using new path but same sound.
 Download and extract to the `Sound` folder to the same folder as your wow.exe
 
-### [WC3 Cursors](https://www.mediafire.com/file/wb1l7gg0hpp0vz5/Cursor-Mod.rar/file)
+### 5.3 Glues/Custom UI Patches
+
+#### [Turtle-AutoLogin](https://github.com/MarcelineVQ/turtle-autologin)
+This patch adds a login manager to the login screen, saving credentials. Requires SuperWoW and Nampower.
+⚠️*WARNING:*⚠️ By default this mod stores locally, and doesn't encrypt credentials! Be sure to follow [these steps](https://github.com/MarcelineVQ/turtle-autologin) to create an environment variable, and enable encryption on the login screen. Logins are saved to `Imports/logins.txt` where you can check that they're being encrypted. Be wary if sharing your wow folder.
+To install just extract to the main folder, will place the files needed in `Data/Interface/GlueXML`.
+
+#### [WC3 Cursors](https://www.mediafire.com/file/wb1l7gg0hpp0vz5/Cursor-Mod.rar/file)
 * Credit: [Shlendrian @ TurtleWoW forums](https://forum.turtlecraft.gg/viewtopic.php?p=66202)
 > Copied from Forum Post:
 > Made a little Warcraft 3 Cursor Interface Addon, should go well with Fiur's Warcraft 3 UI.
 > Please follow Readme.txt Instructions for proper Installation.
 
-### [Classic-Snowfall](https://github.com/Linae-Kronos/Classic-Snowfall)
-Something about keybinds firing on "Key up" instead of "Key down", its an improvement I suppose.
-If you use pfUI's actionbars, simply enable the option "Actionbar -> General -> Trigger Actions On Key Down". 
-If you're not using pfUI's actionbars, then install the [Classic-Snowfall](https://github.com/Linae-Kronos/Classic-Snowfall) addon.
-
-### [Turtle-AutoLogin](https://github.com/MarcelineVQ/turtle-autologin)
-This patch adds a login manager to the login screen, saving credentials. Requires SuperWoW and Nampower.
-⚠️*WARNING:*⚠️ By default this mod stores locally, and doesn't encrypt credentials! Be sure to follow [these steps](https://github.com/MarcelineVQ/turtle-autologin) to create an environment variable, and enable encryption on the login screen. Logins are saved to `Imports/logins.txt` where you can check that they're being encrypted. Be wary if sharing your wow folder.
-To install just extract to the main folder, will place the files needed in `Data/Interface/GlueXML`.
-
 ### Other Patches
 * [More Sound Mods](https://turtle-wow.fandom.com/wiki/Sound_Mods)
 * [Turtle WoW Client Mods](https://turtle-wow.fandom.com/wiki/Client_Mods) - Many of these are designed for turtle wow, but you might have success using some here.
 
-[ImpulseBooster](https://github.com/Warlockbugs/impulse-booster) - I personally don't recommend it, it caused issues for me without any performance gain. Apparently it works better for TBC or WOTLK.
+### Deprecated Patches
+#### [Classic-Snowfall](https://github.com/Linae-Kronos/Classic-Snowfall)
+Something about keybinds firing on "Key up" instead of "Key down", its an improvement I suppose.
+If you use pfUI's actionbars, simply enable the option "Actionbar -> General -> Trigger Actions On Key Down". 
+If you're not using pfUI's actionbars, then install the [Classic-Snowfall](https://github.com/Linae-Kronos/Classic-Snowfall) addon.
 
 ## 6. FAQ
 * I don't have a threat meter to recommend. Consult your raid leader, or fellow raiders for a tested, trusted meter.

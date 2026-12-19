@@ -91,10 +91,10 @@ In the root of the WoW folder, there's a file `realmlist.wtf`. Changes the conte
 ```set realmlist ashen-wow.space```
 or the relevant realmlist for your server.
 
-<section>
-    <summary> Bro Tip: Saving multiple realms </summary>
+<details>
+    <summary> ℹ️ Saving multiple realms </summary>
     Normally you'd overwrite this file entrirely. However, if you add a `#` before any of the lines you can comment them out, leaving your old realms info available for later.
-</section>
+</details>
 
 ---
 
@@ -107,7 +107,10 @@ To disable the cache, delete the `wdb` folder then create a file called `wdb.txt
 
 ## 2. FIRST WAVE TROUBLESHOOTING
 Perform a first run of wow.exe, login, check your settings and see if you're running into any issues. Even if you're not running into any issues, you will need to do the steps in  [2-E. Data Execution Prevention](#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) for client mods to work properly. Poor performance (lag, stuttering) maybe addressed by the client mods up next.
+
 If your issue isn't covered here, be sure to bring it up on discord. Someone else might have a solution.
+
+Or, if everything is working fine proceed to [client mods](#3-client-mods)
 
 ### 2-A. BLACK SCREEN BUG
 > It launchs into a black screen, or the game's screen goes black when changing the video settings to Windowed/Fullscreen.
@@ -188,7 +191,7 @@ Most often I found this issue is caused by taking up too much of the addon space
 
 ## 3. CLIENT MODS
 
-Before using any client mods be sure to check your servers rules. These are detectable by the server, and any non-permitted modifications could result in , *WallCraft*, and *Turtle WoW clones* are known to be lenient, where as *Kronos* has certain versions of these client mods whitelisted (such as SuperWoW).
+⚠️ Before using any client mods be sure to check your servers rules. These are detectable by the server, and any non-permitted modifications could result in ban. *AshenWoW*, *WallCraft*, and *Turtle WoW clones* are known to be lenient, where as *Kronos* has certain versions of these client mods whitelisted (such as SuperWoW).
 
 Make sure you check the [2-E. Data Execution Prevention](#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) section to verify you have a Data Execution Prevention exception in place for these client mods.
 
@@ -198,12 +201,12 @@ Make sure you check the [2-E. Data Execution Prevention](#2-e-doesnt-launchquick
     - **Niche Fixes**: You might not need these, some hardware configs might need it though
     - **Graphics**: Shaders, Morphing, TMOG, HD Pack Requirements
     - **Misc Features**: Random QOL, Lua extensions usually, an addon may require one of these, or may peak your interest as an addon developer.
---
+---
 
 ### 3.1 Client Mod Installation Overview:
 Client mods follow this basic structure, for the most part. There will usually be a DLL, and maybe an accompanying addon. 
-* *Most* DLLs will be loaded with [VanillaFixes](https://github.com/hannesmann/vanillafixes/), added as an entry into the `dlls.txt` file (DVXK does not belong in `dlls.txt`).
-* I recently started storing DLLs in a `./Mods` folder in the WoW folder to keep things cleaner, instead of extracting right inside the folder.
+* *Most* DLLs will be loaded with [VanillaFixes](https://github.com/hannesmann/vanillafixes/), added as an entry into the `dlls.txt` file 
+  * Exceptions apply, DVXK's DLLs do not belong in `dlls.txt`.
 * Some client mods come with an addon, more info on installing addons later in the [4. ADDONS](#4-addons-1) section below.
 
 I've linked to the original repos for these client mods where possible. Some of these mods now link to alternate mirrors.
@@ -214,9 +217,9 @@ If any of the links to these client mods don't work be sure to check my [Vanilla
 ### 3.2 Basic Client Mods:
 
 #### 3.2A [VanillaTweaks](https://github.com/tubtubs/vanilla-tweaks/releases/)
-*VanillaTweaks* has some features in common with *SuperWoW*, but my fork doesn't touch these by default. This makes changes directly to the `wow.exe`, adding support for Farclip, frill distance, camera max distance, name player range, large address aware, camera skip glitch, blue moon and some other stuff. My fork allows custom glues to be loaded, useful for Login Manager patches.
+*VanillaTweaks* has some features in common with *SuperWoW*, but my fork doesn't touch these by default. This makes changes directly to the `wow.exe`, adding support for Farclip, frill distance, camera max distance, name player range, large address aware, camera skip glitch, blue moon and some other stuff. My fork allows custom glues to be loaded, useful for Login Manager (auto login) patches.
 
-Simply extract the folder into your wow directory, and click and drag the WoW.exe ontop of VanillaTweaks.exe. This will create a new file `WoW_tweaked.exe` in the WoW folder.
+Simply extract the folder into your wow directory, and click and drag the WoW.exe ontop of VanillaTweaks.exe. This will create a new file `WoW_tweaked.exe` in the WoW folder. Run it from the command line for more options.
 
 ---
 
@@ -226,7 +229,7 @@ In the WoW folder you should now have a `dlls.txt`, open it and add the DLLs you
 ```
 # should be more DLLs listed above
 # Add your own DLLs below
-ClassicAPI.dll
+Mods/ClassicAPI.dll
 UnitXP_SP3.dll
 VanillaHelpers.dll
 perf_boost.dll

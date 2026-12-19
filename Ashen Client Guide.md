@@ -5,41 +5,54 @@ This guide is for Windows (or doesn't cover much about linux). Check out the [pi
 With that in mind, if you think I've missed something cool, please share.
 If you have any questions, concerns, or other feedback please let me know.
 
+<details>
+<summary> SECTIONS/CHECKLIST </summary>
+
 ## SECTIONS/CHECKLIST:
-### 1. [Initial Setup](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#1-initial-setup-1)
+### 1. [Initial Setup](#1-initial-setup-1)
 * Downloading, extracting the game
 * Changing realmlist
 * Deleting/Disabling WDB/cache
-### 2. [First Wave Troubleshooting](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#2-first-wave-troubleshooting-1)
+### 2. [First Wave Troubleshooting](#2-first-wave-troubleshooting-1)
 * Known issues
 * Data Execution Prevention exception for client mods
-### 3. [ClientMods](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#3-client-mods)
-* Nampower
-* SuperWoW
-* VanillaTweaks
-* UnitXP_SP3
-* VanillaHelpers
-* PerfBoost
-* ~~Interact~~
-* WeirdUtils
-* ClassicAPI
-* GudaIO
-* Reliquary
-* HearthDB
-* VanillaFixes
-* DVXK
-* Vanilla MultiMonitor Fix
-### 4. [Addons](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1)
+### 3. [ClientMods](#3-client-mods)
+* [Client Mod Installation Overview](#31-client-mod-installation-overview)
+* [Basic Client Mods](#32-basic-client-mods)
+  * [VanillaTweaks](#32a-vanillatweaks)
+  * [VanillaFixes](#32b-vanillafixes)
+* [Essential Client Mods](#33-essential-client-mods)
+  * [NamPower](#33a-nampower)
+  * [SuperWoW](#33b-superwow)
+  * [ClassicAPI](#33c-classicapi)
+  * [UnitXP_SP3](#33d-unitxp_sp3)
+* [Niche Fixes](#34-niche-fixes)
+  * [DXVK](#34a-dxvk)
+  * [Vanilla MultiMonitor Fix](#34b-vanilla-multimonitor-fix)
+* [Graphical Client Mods](#35-graphical-client-mods)
+  * [VanillaHelpers](#35a-vanillahelpers)
+  * [SaureksCloset](#35b-saurekscloset)
+  * [ComfyAtmoshere](#35c-comfyatmoshere)
+* [Misc Features Client Mods](#36-misc-features-client-mods)
+* [Optimization Client Mods](#37-optimization-client-mods)
+  * [PerfBoost](#37a-perfboost-mirror-original-repo-dead)
+* [Honorable Mention (Deprecated, or have Issues)](#38-honorable-mention-deprecated-or-have-issues)
+  * [Interact](#38a-interact)
+  * [WoWTurbo](#38b-wowturbo)
+  * [Turtle ENB](#38c-turtle-enb)
+### 4. [Addons](#4-addons-1)
 * Manual/Auto Installation
 * Recommended Addons, and Lists
-### 5. [Bonus Patches](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#5-bonus-patches-1)
+### 5. [Bonus Patches](#5-bonus-patches-1)
 * TBC Retexture
 * Music Patch
 * Blood Patch
 * Water Patch
 * Darker Nights
 * Sound Patches
-### 6. [FAQ](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#6-faq-1)
+### 6. [FAQ](#6-faq-1)
+
+</details>
 
 ## 1. INITIAL SETUP
 
@@ -127,9 +140,6 @@ Before using any client mods be sure to check your servers rules. These are dete
 
 Make sure you check the [2-E. Data Execution Prevention](Ashen%20Client%20Guide.md#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) section to verify you have a Data Execution Prevention exception in place for these client mods.
 
-I've linked to the original repos for these client mods where possible. Some of these mods now link to alternate mirrors.
-If any of the links to these client mods don't work be sure to check my [Vanilla WoW Client Mod Archive](https://github.com/tubtubs/VanillaWoWClientModBackup) for a mirror.
-
 * **📝Note**: I've recently overhauled this section. There are many mods listed here, I've sorted them into: 
     - **Basics**: Many client mods will benefit, or require these
     - **Essential**: Most will benefit from these
@@ -141,7 +151,10 @@ If any of the links to these client mods don't work be sure to check my [Vanilla
 ### 3.1 Client Mod Installation Overview:
 Client mods follow this basic structure, for the most part. There will usually be a DLL, and maybe an accompanying addon. 
 * *Most* DLLs will be loaded with [VanillaFixes](https://github.com/hannesmann/vanillafixes/), added as an entry into the `dlls.txt` file (DVXK does not belong in `dlls.txt`).
-* Some client mods come with an addon, more info on installing addons later in the [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
+* Some client mods come with an addon, more info on installing addons later in the [4. ADDONS](#4-addons-1) section below.
+
+I've linked to the original repos for these client mods where possible. Some of these mods now link to alternate mirrors.
+If any of the links to these client mods don't work be sure to check my [Vanilla WoW Client Mod Archive](https://github.com/tubtubs/VanillaWoWClientModBackup) for a mirror.
 
 ### 3.2 Basic Client Mods:
 #### 3.2A [VanillaTweaks](https://github.com/tubtubs/vanilla-tweaks/releases/)
@@ -174,13 +187,13 @@ If there's a cool Ashen Icon, you can download that. Click `Change Icon` in the 
 ### 3.3 Essential Client Mods
 #### 3.3A [NamPower](https://github.com/brues-code/nampower)
 This mod is highly configurable, easing woes for casters with latency adding support for spell batching. Just extract the DLL into the same folder as your wow.exe
-Also has an [addon](https://github.com/brues-code/NampowerSettings) to configure this mod in game with a menu opened from the minimap button. The addon allows visual indication of spell batching, with a movable icon (disabled by default). This can be installed manually (extract to `Interface/Addons` and rename the folder to `NampowerSettings`), or automatically using the git addon manager. More information in[4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
+Also has an [addon](https://github.com/brues-code/NampowerSettings) to configure this mod in game with a menu opened from the minimap button. The addon allows visual indication of spell batching, with a movable icon (disabled by default). This can be installed manually (extract to `Interface/Addons` and rename the folder to `NampowerSettings`), or automatically using the git addon manager. More information in[4. ADDONS](#4-addons-1) section below.
 
 #### 3.3B [SuperWoW](https://github.com/balakethelock/SuperWoW/releases)
 This mod does a lot. It adds sparkles on herbs/mines/chests, autoloot, FOV slider, noise in background, and much more all configurable with the [addon](https://github.com/balakethelock/SuperAPI) minimap icon. It also provides extra functionality to [supported addons](https://turtle-wow.fandom.com/wiki/Addons#SuperWoW_Addons).
 Download, extract, and drop the DLL into the WoW folder. SuperWoW's launcher isn't needed, and won't be used.
 The MPQ patch is optional, but should be renamed `patch-S.MPQ` and moved to the `Data` folder in your wow directory if you're using it.
-The [SuperAPI](https://github.com/balakethelock/SuperAPI) addon can be installed manually (extract to `Interface/Addons` and rename the folder to `SuperAPI`), or automatically using the git addon manager. More information in [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
+The [SuperAPI](https://github.com/balakethelock/SuperAPI) addon can be installed manually (extract to `Interface/Addons` and rename the folder to `SuperAPI`), or automatically using the git addon manager. More information in [4. ADDONS](#4-addons-1) section below.
 
 #### 3.3C [ClassicAPI](https://github.com/brues-code/ClassicAPI)
 This mod has become increasingly useful, and is required by many addons such as the current pfUI forks. It adds a massive amount of functionality to the lua api, an interact hotkey, and much much more. In particular, there's a [TwitchEmotes](https://github.com/brues-code/TwitchEmotes) addon that is very revoluationary, considering the vanilla client lacks the features out of the box to embed images in text.
@@ -221,22 +234,11 @@ Offers many configurable improvements to lighting, fog, shadows, sun rays, water
 📝NOTE: Requires DVXK. 
 
 ### 3.6 Misc Features Client Mods
-#### 3.6A [GudaIO](https://github.com/vatichild/GudaIO)
-Might be turtle wow exclusive, needs testing. Allows sharing info between accounts, and some other UI tweaks.
-Has some companion addons to take advantage of it
-* [GudaPlates](https://github.com/vatichild/)
-* [Guda](https://github.com/vatichild/Guda)
 
-#### 3.6B [Reliquary](https://github.com/The-Kludge-Bureau/Reliquary)
-Would recommend if you have any addons in mind that require it.
-DBC lookup LUA libraries, seems to work fine in 1.12.1. Doesn't support all DBC though, a replacement may be around the corner.
-Spell DBCs, and Item, Map info and other DBC info may be retrievable from other mods like Nampower or ClassicAPI though.
+#### 3.6A [Weapon Draw Mod](https://github.com/celguar/weapon-draw-mod/releases)
+Fixes for other players weapon draw/hide animations.
 
-#### 3.6C [HearthDB](https://github.com/The-Kludge-Bureau/HearthDB)
-SQLite database lookups from lua, untested. Could be useful for managing larger data sets outside of the lua environment.
-No known addons use this mod though.
-
-#### 3.6D [WeirdUtils](https://codeberg.org/MarcelineVQ/WeirdUtils)
+#### 3.6B [WeirdUtils](https://codeberg.org/MarcelineVQ/WeirdUtils)
 There are lots of dlls to pick from, any that you decide to use must be added to `dlls.txt` in the next step. `weirdutils.dll/weirdutils_noperf.dll` includes all of them, but there are some that should be skipped so I recommend picking and choosing individual dlls.
 Recommended:
 * `pngscreenshots.dll` - Saves screenshots as PNG without frame drop. Controlled via `screenshotQuality` CVAR. Possibly higher quality than vanillaHelpers jpeg screenshots
@@ -261,17 +263,29 @@ Skip:
 - `transmogfix.dll` - not useful outside of TurtleWoW
 - `weirdutils.dll/weirdutils_noperf.dll` - I suggest picking and choosing others, these include all/most of the other's features
 
-#### 3.6E [VanillaMinimapTracking](https://github.com/brues-code/VanillaMinimapTracking)
+#### 3.6C [GudaIO](https://github.com/vatichild/GudaIO)
+Might be turtle wow exclusive, needs testing. Allows sharing info between accounts, and some other UI tweaks.
+Has some companion addons to take advantage of it
+* [GudaPlates](https://github.com/vatichild/)
+* [Guda](https://github.com/vatichild/Guda)
+
+#### 3.6D [VanillaMinimapTracking](https://github.com/brues-code/VanillaMinimapTracking)
 Adds custom blip icons to the minimap in WoW 1.12.1. Uses an injected DLL, and addon.
 
-#### 3.6F [Weapon Draw Mod](https://github.com/celguar/weapon-draw-mod/releases)
-Fixes for other players weapon draw/hide animations.
+#### 3.6E [Reliquary](https://github.com/The-Kludge-Bureau/Reliquary)
+Would recommend if you have any addons in mind that require it.
+DBC lookup LUA libraries, seems to work fine in 1.12.1. Doesn't support all DBC though, a replacement may be around the corner.
+Spell DBCs, and Item, Map info and other DBC info may be retrievable from other mods like Nampower or ClassicAPI though.
+
+#### 3.6F [HearthDB](https://github.com/The-Kludge-Bureau/HearthDB)
+SQLite database lookups from lua, untested. Could be useful for managing larger data sets outside of the lua environment.
+No known addons use this mod though.
 
 ### 3.7 Optimization Client Mods
 
 #### 3.7A [PerfBoost (Mirror)](https://github.com/tubtubs/VanillaWoWClientModBackup/tree/main/ClientMods/perf_boost) [Original Repo (dead)](https://gitea.com/avitasia/perf_boost)
 This mod has many options and keybind toggles for when and what to hide/cull from rendering (players, units, corpses, spell effects). Just extract the DLL into the same folder as your wow.exe.
-Also has an [addon](https://github.com/tubtubs/VanillaWoWClientModBackup/raw/refs/heads/main/ClientMods/perf_boost/perf_boost%20addon.zip) to configure this mod in game with a menu opened from the minimap button. This  can be installed manually (extract to `Interface/Addons` and rename the folder to `PerfBoostSettings`), or automatically using the git addon manager. More information in [4. ADDONS](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#4-addons-1) section below.
+Also has an [addon](https://github.com/tubtubs/VanillaWoWClientModBackup/raw/refs/heads/main/ClientMods/perf_boost/perf_boost%20addon.zip) to configure this mod in game with a menu opened from the minimap button. This  can be installed manually (extract to `Interface/Addons` and rename the folder to `PerfBoostSettings`), or automatically using the git addon manager. More information in [4. ADDONS](#4-addons-1) section below.
 
 ### 3.8 Honorable Mention (Deprecated, or have Issues)
 #### 3.8A [Interact](https://github.com/luskanek/Interact)

@@ -1,9 +1,8 @@
 # ASHEN WOW GIGACHAD CLIENT SETUP GUIDE ™ 
 Hey hey people, I've been putting off making a video so I've decided to make a text guide for the time being
 This client setup guide goes through *ALL* the bells and whistles for the standard vanilla 1.12.1 client. I will not be covering ANYTHING for the 1.14 clients, proxies, or their addons.
-This guide is for Windows (or doesn't cover much about linux). Check out the [pinned post](https://discord.com/channels/1412156063788040214/1436766972896477204/1436767564800725002) in #🐧-wow-on-linux if you need assistance with linux
-With that in mind, if you think I've missed something cool, please share.
-If you have any questions, concerns, or other feedback please let me know.
+
+This guide is for Windows (or doesn't cover much about linux). I also attempt to cover details about custom servers, though there may be some incompatabilities.
 
 <details>
 <summary> SECTIONS/CHECKLIST </summary>
@@ -69,6 +68,7 @@ If you have any questions, concerns, or other feedback please let me know.
   * [NoErrorSounds](#noerrorsounds)
   * [FishPing](#fishping)
 * [Glues/Custom UI Patches](#53-gluescustom-ui-patches)
+  * [ComfyLogin](#ComfyLogin)
   * [WC3 Cursors](#wc3-cursors)
 ### 6. [FAQ](#6-faq-1)
 
@@ -81,23 +81,33 @@ Any clean vanilla (1.12.1) client will do. We're going to be customizing it, so 
 Extract this to a folder you have rights to, such as a your desktop. Program files is *NOT* recommended as users don't have rights there.
 I recommend renaming the folder to keep things tidy. Something like `WoW`, I will be calling this `the WoW folder` going forward. I may accidentally call it `the Wallcraft folder`, as this guide was originally written for Wallcraft.
 
+If you're running on a custom private server (Such as Wallcraft), now would be the time to download and copy any custom patches to the `Data` folder. Other private servers such as Turtle WoW clones provide their own already modified exe which you may have to use.
+
 ---
 
 ### 1-B. CHANGE REALMLIST
 In the root of the WoW folder, there's a file `realmlist.wtf`. Changes the contents of this file to the code block below. Don't add any new lines, or any other information. 
+
 ```set realmlist ashen-wow.space```
+or the relevant realmlist for your server.
+
+<section>
+    <summary> Bro Tip: Saving multiple realms </summary>
+    Normally you'd overwrite this file entrirely. However, if you add a `#` before any of the lines you can comment them out, leaving your old realms info available for later.
+</section>
 
 ---
 
 ### 1-C. DELETE/DISABLE WDB FOLDER
 Before playing on Ashen WoW the `WDB` folder found in the WoW folder should be deleted. Be sure to do this while there are no wow windows open, as the `WDB` folder is overwritten every time the game closes. The WDB folder contains cached information, and should be deleted regularly to allow updates to take full effect.
-To disable the cache, create a file called `wdb.txt`, then rename it to `wdb` removing the `.txt`. The downside is more downloading, and possibly longer loading times but on the other hand you'd never have to clear your cache.
+
+To disable the cache, delete the `wdb` folder then create a file called `wdb.txt`, then rename it to `wdb` removing the `.txt`. The downside is more downloading, and possibly longer loading times but on the other hand you'd never have to clear your cache.
 
 ---
 
 ## 2. FIRST WAVE TROUBLESHOOTING
 Perform a first run of wow.exe, login, check your settings and see if you're running into any issues. Even if you're not running into any issues, you will need to do the steps in  [2-E. Data Execution Prevention](#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) for client mods to work properly. Poor performance (lag, stuttering) maybe addressed by the client mods up next.
-If your issue isn't covered here, be sure to bring it up in #🤝-help-general. Someone else might have a solution.
+If your issue isn't covered here, be sure to bring it up on discord. Someone else might have a solution.
 
 ### 2-A. BLACK SCREEN BUG
 > It launchs into a black screen, or the game's screen goes black when changing the video settings to Windowed/Fullscreen.
@@ -109,7 +119,6 @@ SET gxMaximize "1"
 SET gxWindow "1"
 ```
 Or simply download and extract this [zip](https://www.mediafire.com/file/ai0x81igceo06co/Blackscreen_Fix.zip/file) to your wow directory, overwriting.
-
 
 ---
 
@@ -123,6 +132,7 @@ When changing settings in game, be sure to log out or properly `/exit` to make s
 
 ### 2-C. Standard Vanilla Spells/Items Cached
 > You start up the game and see stats on items for a different patch 
+> On Wallcraft most gear doesn't bind, but the popup still comes up when equipping
 
 If this happens the `WDB` folder, in the WoW folder needs to be deleted.
 Be sure to do this while there are no wow windows open, as it is overwritten every time the client closes. This should be done again if you're running into any issues in the future. The WDB folder contains cached information, and should be deleted regularly or disabled to allow updates to take full effect.
@@ -178,9 +188,9 @@ Most often I found this issue is caused by taking up too much of the addon space
 
 ## 3. CLIENT MODS
 
-Before using any client mods be sure to check your servers rules. These are detectable by the server, and any non-permitted modifications could result in a ban. *Ashen WoW*, *WallCraft*, and *Turtle WoW clones* are known to be lenient, where as *Kronos* has certain versions of these client mods whitelisted (such as SuperWoW).
+Before using any client mods be sure to check your servers rules. These are detectable by the server, and any non-permitted modifications could result in , *WallCraft*, and *Turtle WoW clones* are known to be lenient, where as *Kronos* has certain versions of these client mods whitelisted (such as SuperWoW).
 
-Make sure you check the [2-E. Data Execution Prevention](Ashen%20Client%20Guide.md#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) section to verify you have a Data Execution Prevention exception in place for these client mods.
+Make sure you check the [2-E. Data Execution Prevention](#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) section to verify you have a Data Execution Prevention exception in place for these client mods.
 
 * **📝Note**: I've recently overhauled this section. There are many mods listed here, I've sorted them into: 
     - **Basics**: Many client mods will benefit, or require these
@@ -193,6 +203,7 @@ Make sure you check the [2-E. Data Execution Prevention](Ashen%20Client%20Guide.
 ### 3.1 Client Mod Installation Overview:
 Client mods follow this basic structure, for the most part. There will usually be a DLL, and maybe an accompanying addon. 
 * *Most* DLLs will be loaded with [VanillaFixes](https://github.com/hannesmann/vanillafixes/), added as an entry into the `dlls.txt` file (DVXK does not belong in `dlls.txt`).
+* I recently started storing DLLs in a `./Mods` folder in the WoW folder to keep things cleaner, instead of extracting right inside the folder.
 * Some client mods come with an addon, more info on installing addons later in the [4. ADDONS](#4-addons-1) section below.
 
 I've linked to the original repos for these client mods where possible. Some of these mods now link to alternate mirrors.
@@ -411,6 +422,8 @@ Run `GitAddonsManager.exe` and point it to your addons directory (`WoW/Interface
 Click the + button near the top left and paste in a github/gitlab link and it will install automatically, renaming or moving folders as needed.
 This manager can also update addons.
 
+* [Snapjaw](https://github.com/refaim/snapjaw) is also an option for those looking for a CLI addon manager
+
 ---
 
 ### 4-C. Setting up Addons in game
@@ -423,7 +436,7 @@ If you're running into issues with addons, feel free to reach out in the #💾-a
 ---
 
 ### 4-D. Recommended Addons
-Moved big addon list [here](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Addons.md)
+Moved big addon list [here](Addons.md)
 * [PerfBoostSettings](https://github.com/tubtubs/VanillaWoWClientModBackup/raw/refs/heads/main/ClientMods/perf_boost/perf_boost%20addon.zip) - Accompanying addon for PerfBoost, has many options for when and what to hide/cull from rendering (players, units, corpses, spell effects).
 * [SuperAPI](https://github.com/balakethelock/SuperAPI) Mentioned above, it's the accompanying addon for SuperWoW that addons a mini map button to configure it's features.
 * [NampowerSettings](https://github.com/brues-code/NampowerSettings) Mentioned above, configures the Nampower mod in game with a menu opened from the minimap button.
@@ -438,7 +451,7 @@ Moved big addon list [here](https://github.com/tubtubs/WoWClientSetupGuides/blob
 * [ShaguTweaks-More-Mods](https://github.com/CrimsonHollow/ShaguTweaks-more-mods)
 
 Big addon lists:
-* [TubsAddonList](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Addons.md)
+* [TubsAddonList](Addons.md)
 * [Everlook](https://forum.everlook.org/t/list-of-github-addons/18)
 * [Github Big Repo of Addons](https://github.com/ericraio/vanilla-wow-addons/)
 * [TurtleWoW](https://turtle-wow.fandom.com/wiki/Addons#Full_Addons_List)
@@ -559,12 +572,12 @@ Download and extract to the `Sound` folder to the same folder as your wow.exe
 
 ### 5.3 Glues/Custom UI Patches
 
-#### [Turtle-AutoLogin](https://github.com/MarcelineVQ/turtle-autologin)
-This patch adds a login manager to the login screen, saving credentials. Requires SuperWoW and Nampower.
-⚠️*WARNING:*⚠️ By default this mod stores locally, and doesn't encrypt credentials! Be sure to follow [these steps](https://github.com/MarcelineVQ/turtle-autologin) to create an environment variable, and enable encryption on the login screen. Logins are saved to `Imports/logins.txt` where you can check that they're being encrypted. Be wary if sharing your wow folder.
-To install just extract to the main folder, will place the files needed in `Data/Interface/GlueXML`.
+#### [ComfyLogin](https://github.com/aloofbit/comfylogin)
+Offers some bugfixes over Turtle-Autologin, though requires it's own DLL injection. It saves credentials for your account, and allows re-arranging charcaters on the selection screen. Will require the glues/custom UI change offered by [VanillaTweaks](https://github.com/tubtubs/vanilla-tweaks/releases/). The instructions don't mention any specific steps to ensure credentials are encrypted, but be wary sharing your WoW folder.
+* Add the .dll to your dlls.txt, to be loaded by [VanillaFixes](##32b-vanillafixes)
+* Add the MPQ to the data folder
 
----
+___
 
 #### [WC3 Cursors](https://www.mediafire.com/file/wb1l7gg0hpp0vz5/Cursor-Mod.rar/file)
 * Credit: [Shlendrian @ TurtleWoW forums](https://forum.turtlecraft.gg/viewtopic.php?p=66202)
@@ -585,6 +598,13 @@ To install just extract to the main folder, will place the files needed in `Data
 Something about keybinds firing on "Key up" instead of "Key down", its an improvement I suppose.
 If you use pfUI's actionbars, simply enable the option "Actionbar -> General -> Trigger Actions On Key Down". 
 If you're not using pfUI's actionbars, then install the [Classic-Snowfall](https://github.com/Linae-Kronos/Classic-Snowfall) addon.
+
+#### [Turtle-AutoLogin](https://github.com/MarcelineVQ/turtle-autologin)
+This patch adds a login manager to the login screen, saving credentials. Requires SuperWoW and Nampower.
+⚠️*WARNING:*⚠️ By default this mod stores locally, and doesn't encrypt credentials! Be sure to follow [these steps](https://github.com/MarcelineVQ/turtle-autologin) to create an environment variable, and enable encryption on the login screen. Logins are saved to `Imports/logins.txt` where you can check that they're being encrypted. Be wary if sharing your wow folder.
+To install just extract to the main folder, will place the files needed in `Data/Interface/GlueXML`.
+Will require the glues/custom UI change offered by [VanillaTweaks](https://github.com/tubtubs/vanilla-tweaks/releases/)
+
 
 ---
 

@@ -64,7 +64,7 @@ To disable the cache, create a file called `wdb.txt`, then rename it to `wdb` re
 <summary> 2. FIRST WAVE TROUBLESHOOTING </summary>
 
 ## 2. FIRST WAVE TROUBLESHOOTING
-Perform a first run of wow.exe, login, check your settings and see if you're running into any issues. Even if you're not running into any issues, you will need to do the steps in  [2-E. Data Execution Prevention](https://github.com/tubtubs/WoWClientSetupGuides/blob/main/Ashen%20Client%20Guide.md#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) for client mods to work properly. Poor performance (lag, stuttering) maybe addressed by the client mods up next.
+Perform a first run of wow.exe, login, check your settings and see if you're running into any issues. Even if you're not running into any issues, you will need to do the steps in  [2-E. Data Execution Prevention](#2-e-doesnt-launchquickly-flashes-on-screen----data-execution-prevention) for client mods to work properly. Poor performance (lag, stuttering) maybe addressed by the client mods up next.
 If your issue isn't covered here, be sure to bring it up in #🤝-help-general. Someone else might have a solution.
 
 <details>

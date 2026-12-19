@@ -1,3 +1,6 @@
+<details>
+<summary> 3. CLIENT MODS </summary>
+
 ## 3. CLIENT MODS
 
 Before using any client mods be sure to check your servers rules. These are detectable by the server, and any non-permitted modifications could result in a ban. *Ashen WoW*, *WallCraft*, and *Turtle WoW clones* are known to be lenient, where as *Kronos* has certain versions of these client mods whitelisted (such as SuperWoW).
@@ -206,4 +209,5 @@ Shader config using ENBSeries. ComfyAtmosphere is probably the superior option, 
 
 📝NOTE:***Replaces*** DVXK
 
+</details>
 </details>

@@ -137,6 +137,9 @@
 * [SpartUISpinCam](https://github.com/Daribon/SpartanUI_SpinCam)
 * [StealthOverlay](https://github.com/yutsuku/StealthOverlay) - slowly dims your screen when you enter Stealth
 
+### Casting Bars
+[OpulentCastingBars](https://github.com/Drakensangs/OpulentCastingBars-Vanilla) - Very impressive visuals on casting bars. Requires ClassicAPI and VanillaHelpers.
+
 ### Cursor
 * [NosCursor](https://github.com/Beardedrasta/NosCursor) - Allows Customizing cursor
 * [MouseHighlightCircle](https://github.com/goamania/MouseHighlightCircle) - Adds a white circle around the cursor
@@ -452,6 +455,7 @@
 * [ClassPortraits_Vanilla](https://github.com/Ko0z/ClassPortraits_Vanilla)
 * [CleanPlayerFrame](https://github.com/wbb1977/CleanPlayerFrame)
 * [CoolHealthBar](https://github.com/Redbu11dev/CoolHealthBar) - Extra health and power bar
+* [FURAS](https://github.com/Robert-Porada/FURAS) - Animated cat avatars for you and your party
 * [ModUI-TallHealthBar](https://github.com/gashole/modui-TallHealthBar)
 * [MRE](https://github.com/shirsig/MRE) - Mana Rage Energy display
 * [SimpleBars](https://github.com/Beardedrasta/SimpleBars)

@@ -33,6 +33,7 @@ This guide is for Windows (or doesn't cover much about linux). I also attempt to
   * [VanillaHelpers](#35a-vanillahelpers)
   * [SaureksCloset](#35b-saurekscloset)
   * [ComfyAtmoshere](#35c-comfyatmoshere)
+  * [Lexara](#35d-lexara)
 * [Misc Features Client Mods](#36-misc-features-client-mods)
   * [Weapon Draw Mod](#36a-weapon-draw-mod)
   * [WeirdUtils](#36b-weirdutils)
@@ -229,7 +230,7 @@ In the WoW folder you should now have a `dlls.txt`, open it and add the DLLs you
 ```
 # should be more DLLs listed above
 # Add your own DLLs below
-Mods/ClassicAPI.dll
+ClassicAPI.dll
 UnitXP_SP3.dll
 VanillaHelpers.dll
 perf_boost.dll
@@ -316,6 +317,12 @@ Local transmog, character race change/customization. Customizable sheathes, visi
 Offers many configurable improvements to lighting, fog, shadows, sun rays, water, and more. Comes with an addon to configure it in game. Actively in development, performance may vary.
 
 📝NOTE: Requires DVXK. 
+
+---
+
+
+#### 3.5D [Lexara](https://github.com/xnobus/lexara112)
+Provides HD support for fonts to 1.12.1. Developped for turtle wow, but should work in default vanilla. SuperWoW3.0 may be bringing some improvements to font rendering as well, however.
 
 ---
 
